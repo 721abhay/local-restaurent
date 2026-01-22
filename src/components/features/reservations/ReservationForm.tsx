@@ -3,7 +3,19 @@
 import { FileText, MapPin, Users, PartyPopper, CheckCircle } from "lucide-react";
 import { MoveRight } from "lucide-react";
 
+import { useToast } from "@/components/ui/toast-context";
+
 export function ReservationForm() {
+    const { toast } = useToast();
+
+    const handleBooking = () => {
+        // Simulate API call
+        toast("Processing reservation...", "info");
+        setTimeout(() => {
+            toast("Reservation confirmed! Check your email.", "success");
+        }, 1500);
+    };
+
     return (
         <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 h-full flex flex-col">
             <div className="flex items-center gap-3 mb-8">
@@ -77,7 +89,10 @@ export function ReservationForm() {
                         <span className="text-sm font-bold text-slate-900">$0.00</span>
                     </div>
 
-                    <button className="w-full bg-primary hover:bg-primary-hover text-white py-4 rounded-full font-bold shadow-lg shadow-primary/25 transition-all flex items-center justify-center gap-2">
+                    <button
+                        onClick={handleBooking}
+                        className="w-full bg-primary hover:bg-primary-hover text-white py-4 rounded-full font-bold shadow-lg shadow-primary/25 transition-all flex items-center justify-center gap-2"
+                    >
                         Complete Booking <MoveRight size={18} />
                     </button>
                 </div>

@@ -27,7 +27,7 @@ export function MenuGrid() {
             {/* Top Bar: Search & Filter */}
             <div className="flex flex-col xl:flex-row gap-6 justify-between items-start xl:items-center mb-12">
                 <div className="relative w-full max-w-md">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                     <input
                         type="text"
                         placeholder="Search for dishes, ingredients..."
@@ -85,7 +85,7 @@ export function MenuGrid() {
                                     <h4 className="font-serif font-bold text-lg text-secondary">{item.name}</h4>
                                     <span className="text-primary font-bold">${item.price}</span>
                                 </div>
-                                <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{item.description}</p>
+                                <p className="text-xs text-slate-600 mb-3 line-clamp-2">{item.description}</p>
                                 <div className="flex justify-between items-center">
                                     <div className="flex gap-2">
                                         {item.dietary?.includes("Vegan") && <Leaf size={12} className="text-green-600" />}

@@ -66,10 +66,24 @@ export function FeaturedDishes() {
                         </h2>
                     </div>
                     <div className="hidden md:flex gap-4">
-                        <button className="w-12 h-12 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-primary hover:border-primary transition-all">
+                        <button
+                            onClick={() => {
+                                if (carousel.current) {
+                                    carousel.current.scrollBy({ left: -400, behavior: "smooth" });
+                                }
+                            }}
+                            className="w-12 h-12 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-primary hover:border-primary transition-all"
+                        >
                             <ArrowLeft size={20} />
                         </button>
-                        <button className="w-12 h-12 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-primary hover:border-primary transition-all">
+                        <button
+                            onClick={() => {
+                                if (carousel.current) {
+                                    carousel.current.scrollBy({ left: 400, behavior: "smooth" });
+                                }
+                            }}
+                            className="w-12 h-12 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-primary hover:border-primary transition-all"
+                        >
                             <ArrowRight size={20} />
                         </button>
                     </div>

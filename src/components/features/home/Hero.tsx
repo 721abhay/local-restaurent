@@ -91,7 +91,14 @@ export function Hero() {
                                 </div>
                             </div>
                         </div>
-                        <button className="w-full lg:w-auto bg-secondary hover:bg-black text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wide transition-colors whitespace-nowrap">
+                        <button
+                            onClick={() => {
+                                // In a real app, we would pass the state (date, time, guests) to the reservations page via query params.
+                                // For now, we'll just redirect.
+                                window.location.href = "/reservations";
+                            }}
+                            className="w-full lg:w-auto bg-secondary hover:bg-black text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wide transition-colors whitespace-nowrap"
+                        >
                             Check Availability
                         </button>
                     </motion.div>

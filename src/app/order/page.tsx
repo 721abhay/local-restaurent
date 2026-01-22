@@ -9,7 +9,10 @@ import { CustomizeModal } from "@/components/features/order/CustomizeModal";
 
 const CATEGORIES = ["All Items", "Popular", "Appetizers", "Main Course", "Desserts", "Beverages"];
 
+import { useToast } from "@/components/ui/toast-context";
+
 export default function OrderPage() {
+    const { toast } = useToast();
     const [activeCategory, setActiveCategory] = useState("All Items");
     const [cart, setCart] = useState<(OrderItem & { cartId: string; quantity: number; customizations?: string[] })[]>([]);
     const [customizingItem, setCustomizingItem] = useState<OrderItem | null>(null);
@@ -30,10 +33,12 @@ export default function OrderPage() {
         };
         setCart(prev => [...prev, newItem]);
         setCustomizingItem(null);
+        toast(`${item.name} added to order`, "success");
     };
 
     const removeFromCart = (cartId: string) => {
         setCart(prev => prev.filter(item => item.cartId !== cartId));
+        toast("Item removed from order", "info");
     };
 
     const updateQuantity = (cartId: string, delta: number) => {
@@ -83,8 +88,8 @@ export default function OrderPage() {
                                     key={cat}
                                     onClick={() => setActiveCategory(cat)}
                                     className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${activeCategory === cat
-                                            ? "bg-primary text-white shadow-lg shadow-primary/20"
-                                            : "bg-white border md:border-transparent border-gray-100 text-gray-500 hover:text-slate-900 hover:bg-white hover:shadow-sm"
+                                        ? "bg-primary text-white shadow-lg shadow-primary/20"
+                                        : "bg-white border md:border-transparent border-gray-100 text-gray-500 hover:text-slate-900 hover:bg-white hover:shadow-sm"
                                         }`}
                                 >
                                     {cat}
