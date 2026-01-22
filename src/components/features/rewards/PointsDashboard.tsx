@@ -2,7 +2,11 @@
 
 import { Gift } from "lucide-react";
 
+import { useToast } from "@/components/ui/toast-context";
+
 export function PointsDashboard() {
+    const { toast } = useToast();
+
     return (
         <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
 
@@ -32,7 +36,10 @@ export function PointsDashboard() {
 
             {/* Action */}
             <div>
-                <button className="flex items-center gap-2 bg-white border border-gray-200 hover:border-primary hover:text-primary text-slate-900 px-6 py-3 rounded-xl font-bold transition-all shadow-sm">
+                <button
+                    onClick={() => toast("Opening Rewards Catalog...", "info")}
+                    className="flex items-center gap-2 bg-white border border-gray-200 hover:border-primary hover:text-primary text-slate-900 px-6 py-3 rounded-xl font-bold transition-all shadow-sm"
+                >
                     <Gift size={18} /> Redeem Points
                 </button>
             </div>

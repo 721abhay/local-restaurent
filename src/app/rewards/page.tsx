@@ -1,3 +1,5 @@
+"use client";
+
 import { RewardsHeader } from "@/components/features/rewards/RewardsHeader";
 import { PointsDashboard } from "@/components/features/rewards/PointsDashboard";
 import { OffersGrid } from "@/components/features/rewards/OffersGrid";
@@ -6,7 +8,11 @@ import { RecentVisitsTable } from "@/components/features/rewards/RecentVisitsTab
 import Link from "next/link";
 import { Sparkles, Share2, Mail } from "lucide-react";
 
+import { useToast } from "@/components/ui/toast-context";
+
 export default function RewardsPage() {
+    const { toast } = useToast();
+
     return (
         <main className="min-h-screen bg-[#FDFBF9]">
 
@@ -50,9 +56,9 @@ export default function RewardsPage() {
                     <span className="font-bold text-primary uppercase">SavorRewards</span>
                 </div>
                 <div className="flex gap-6">
-                    <Link href="#" className="hover:text-primary">Privacy Policy</Link>
-                    <Link href="#" className="hover:text-primary">Terms of Service</Link>
-                    <Link href="#" className="hover:text-primary">Contact Support</Link>
+                    <button onClick={() => toast("Privacy Policy", "info")} className="hover:text-primary">Privacy Policy</button>
+                    <button onClick={() => toast("Terms of Service", "info")} className="hover:text-primary">Terms of Service</button>
+                    <Link href="/contact" className="hover:text-primary">Contact Support</Link>
                 </div>
                 <div className="text-[10px]">
                     © 2023 Premium Restaurant Group. All rights reserved.

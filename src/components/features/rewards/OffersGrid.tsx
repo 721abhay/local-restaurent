@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 
+import { useToast } from "@/components/ui/toast-context";
+
 const OFFERS = [
     {
         id: 1,
@@ -22,11 +24,18 @@ const OFFERS = [
 ];
 
 export function OffersGrid() {
+    const { toast } = useToast();
+
     return (
         <div>
             <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-slate-900">Exclusive Offers</h2>
-                <button className="text-sm font-bold text-primary hover:underline">View All</button>
+                <button
+                    onClick={() => toast("Loading all offers...", "info")}
+                    className="text-sm font-bold text-primary hover:underline"
+                >
+                    View All
+                </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -43,7 +52,13 @@ export function OffersGrid() {
                             <p className="text-gray-500 text-sm mb-6 leading-relaxed">
                                 {offer.description}
                             </p>
-                            <button className="w-full bg-gray-50 hover:bg-slate-900 hover:text-white text-slate-900 font-bold py-3 rounded-xl transition-all">
+                            <button
+                                onClick={() => {
+                                    if (offer.id === 1) toast("Offer claimed! Code: SODA123", "success");
+                                    else toast("Redirecting to event details...", "info");
+                                }}
+                                className="w-full bg-gray-50 hover:bg-slate-900 hover:text-white text-slate-900 font-bold py-3 rounded-xl transition-all"
+                            >
                                 {offer.id === 1 ? "Claim Offer" : "Learn More"}
                             </button>
                         </div>

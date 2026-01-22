@@ -2,6 +2,8 @@
 
 import { Cake, Users, Copy, CheckCircle, Lock } from "lucide-react";
 
+import { useToast } from "@/components/ui/toast-context";
+
 export function BirthdayWidget() {
     return (
         <div className="bg-primary rounded-3xl p-8 text-white relative overflow-hidden mb-6">
@@ -19,7 +21,10 @@ export function BirthdayWidget() {
                     Get ready for your complimentary birthday entree and dessert. We can&apos;t wait to celebrate!
                 </p>
 
-                <button className="w-full bg-white text-primary font-bold py-3 rounded-xl hover:bg-orange-50 transition-colors shadow-lg">
+                <button
+                    onClick={() => window.location.href = "/reservations"}
+                    className="w-full bg-white text-primary font-bold py-3 rounded-xl hover:bg-orange-50 transition-colors shadow-lg"
+                >
                     Book Your Table
                 </button>
             </div>
@@ -28,6 +33,13 @@ export function BirthdayWidget() {
 }
 
 export function ReferralWidget() {
+    const { toast } = useToast();
+
+    const handleCopy = () => {
+        // In real app: navigator.clipboard.writeText("savor.com/ref/ALEX850");
+        toast("Referral link copied to clipboard!", "success");
+    };
+
     return (
         <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm mb-6">
             <div className="flex items-center gap-3 mb-4">
@@ -42,7 +54,10 @@ export function ReferralWidget() {
                 <div className="flex-1 bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs text-slate-900 font-mono overflow-hidden whitespace-nowrap overflow-ellipsis">
                     savor.com/ref/ALEX850
                 </div>
-                <button className="p-3 bg-orange-50 text-primary rounded-xl hover:bg-orange-100 transition-colors">
+                <button
+                    onClick={handleCopy}
+                    className="p-3 bg-orange-50 text-primary rounded-xl hover:bg-orange-100 transition-colors"
+                >
                     <Copy size={16} />
                 </button>
             </div>

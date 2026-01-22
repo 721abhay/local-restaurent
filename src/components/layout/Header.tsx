@@ -77,6 +77,15 @@ export function Header() {
                     >
                         BOOK A TABLE
                     </Link>
+
+                    {/* User Profile Link (Simulated Logged In) */}
+                    <Link
+                        href="/profile"
+                        className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-all backdrop-blur-md border border-white/10"
+                        title="My Profile"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                    </Link>
                 </div>
 
                 {/* Mobile Toggle */}
