@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Minus, Plus, ArrowRight } from "lucide-react";
 import { OrderItem } from "@/lib/order-data";
 
@@ -107,9 +108,11 @@ export function CartSidebar({ items, onUpdateQuantity, onRemove }: CartSidebarPr
                     </div>
                 </div>
 
-                <button className="w-full bg-primary hover:bg-primary-hover text-white py-4 rounded-full font-bold shadow-lg shadow-primary/25 transition-all flex items-center justify-center gap-2 mt-4">
-                    Checkout Now <ArrowRight size={20} />
-                </button>
+                <Link href="/checkout" className="w-full">
+                    <button className="w-full bg-primary hover:bg-primary-hover text-white py-4 rounded-full font-bold shadow-lg shadow-primary/25 transition-all flex items-center justify-center gap-2 mt-4">
+                        Checkout Now <ArrowRight size={20} />
+                    </button>
+                </Link>
             </div>
 
         </div>
