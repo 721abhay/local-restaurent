@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Elegant Plate 🍽️
 
-## Getting Started
+> Where culinary craft meets heartfelt hospitality.
 
-First, run the development server:
+A premium, modern restaurant application built with Next.js 14, Tailwind CSS, and Framer Motion. This project delivers a high-end digital experience for a fine dining establishment, featuring reservations, online ordering, a gallery, and a loyalty rewards program.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+-   **Home Page**: Immersive hero section, chef introduction, and featured dishes.
+-   **Menu**: Interactive menu with category filtering and search.
+-   **Reservations**: Advanced booking system with calendar and time slot selection.
+-   **Gallery**: Filterable image grid showcasing food, interior, and events.
+-   **Ordering System**: Full online ordering flow with cart and item customization.
+-   **Rewards Portal**: Loyalty member dashboard with points tracking and exclusive offers.
+-   **Contact & Support**: Contact form, location details, and integrated chat widget.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Technology Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+-   **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
+-   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+-   **Animations**: [Framer Motion](https://www.framer.com/motion/)
+-   **Icons**: [Lucide React](https://lucide.dev/)
+-   **Language**: TypeScript
 
-## Learn More
+## 📂 Documentation
 
-To learn more about Next.js, take a look at the following resources:
+Detailed project documentation is available in the `docs/` directory:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+-   [Functional Requirements (FRD)](docs/documentation/01_FRD.md)
+-   [API Specification](docs/documentation/02_API_Specification.md)
+-   [System Architecture](docs/diagrams/03_System_Architecture_Diagram.md)
+-   [Database Schema](docs/diagrams/04_Database_Schema_Diagram.md)
+-   ...and more.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🏁 Getting Started
 
-## Deploy on Vercel
+1.  **Clone the repository:**
+    ```bash
+    git clone <repository-url>
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+
+4.  **Open in browser:**
+    Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 📄 License
+
+This project is proprietary and confidential.

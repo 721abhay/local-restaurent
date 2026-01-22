@@ -1,0 +1,27 @@
+# Technology Stack Diagram
+
+```mermaid
+mindmap
+  root((Tech Stack))
+    Frontend
+      Next.js 14
+      React
+      Tailwind CSS
+      Framer Motion
+      Lucide Icons
+    Backend
+      Node.js
+      Next.js API Routes
+      Prisma ORM
+    Database
+      PostgreSQL
+      Redis (Caching)
+    DevOps
+      Vercel
+      GitHub Actions
+      Docker (Local Dev)
+    Tools
+      Stripe (Payments)
+      SendGrid (Email)
+      Google Maps API
+```

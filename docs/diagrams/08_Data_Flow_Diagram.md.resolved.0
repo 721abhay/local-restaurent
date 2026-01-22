@@ -1,0 +1,23 @@
+# Data Flow Diagram
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant ReactApp as Frontend (React)
+    participant API as Backend API
+    participant DB as Database
+    
+    User->>ReactApp: Clicks "Book Table"
+    ReactApp->>User: Shows Reservation Form
+    User->>ReactApp: Enters Details & Submits
+    
+    ReactApp->>API: POST /api/reservations (Date, Time, Size)
+    API->>DB: Query: Check Availability
+    DB-->>API: Result: Slots Open
+    
+    API->>DB: Insert: New Reservation
+    DB-->>API: Success (ID: 123)
+    
+    API-->>ReactApp: 201 Created (Confirmation Details)
+    ReactApp->>User: Shows Success Message & Email Sent
+```

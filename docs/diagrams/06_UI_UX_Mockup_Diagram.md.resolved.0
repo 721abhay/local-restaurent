@@ -1,0 +1,34 @@
+# UI/UX Mockup Diagram (Visual Guide)
+
+Since I am a text-based AI, this reference serves as the "Blueprint" for the High-Fidelity Mockup.
+
+## Color Palette ("Modern Elegance")
+- **Primary:** `Amber-500` (#F59E0B) - Used for Buttons, Highlights, Stars.
+- **Secondary:** `Slate-900` (#0F172A) - Backgrounds, text headings.
+- **Accent:** `Emerald-500` (#10B981) - Success states, "Fresh" indicators.
+- **Background:** White / Off-White (#F8FAFC) for clean look, or Deep Gray for Dark Mode.
+
+## Typography
+- **Headings:** *Playfair Display* (Serif) - Premium, classic feel for Menu titles.
+- **Body:** *Inter* or *Lato* (Sans-serif) - Clean, readable for descriptions.
+
+## Visual Components
+1. **Hero Button:**
+   - Rounded-full shape.
+   - Gradient Gold background.
+   - Drop shadow (lg).
+   - Hover: Scale up 105%.
+
+2. **Dish Card:**
+   - Glassmorphism effect (frosted background).
+   - Border-radius: 16px.
+   - Image aspect ratio: 4:3.
+   - "Order" button hidden until hover.
+
+3. **Form Elements:**
+   - Floating labels.
+   - Minimalist borders (bottom-border only).
+   - Smooth focus transitions.
+
+## Screenshot Placeholder
+*(In a real visual tool, this would be the .png export of the Figma board)*

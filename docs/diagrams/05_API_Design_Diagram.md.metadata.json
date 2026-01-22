@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Detailed API Design Diagram listing all RESTful endpoints grouped by functionality (Auth, User, Menu, Reservations, Orders, etc.) as provided by the user.",
+  "updatedAt": "2026-01-22T10:21:46.569939500Z",
+  "version": "1"
+}

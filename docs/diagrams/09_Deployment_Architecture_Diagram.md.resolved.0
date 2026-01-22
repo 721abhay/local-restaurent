@@ -1,0 +1,18 @@
+# Deployment Architecture Diagram
+
+```mermaid
+graph LR
+    subgraph "Production Environment (Vercel)"
+        Git[Make Git Commit] -->|Trigger| Build[Build Pipeline]
+        Build -->|Deploy| Edge[Edge Network]
+        Edge --> Serverless[Serverless Functions]
+        Edge --> Static[Static Assets]
+    end
+
+    subgraph "Data Layer"
+        Serverless -->|Pool Connection| DB[(PostgreSQL)]
+        Static -->|Fetch| CMS[(Headless CMS / S3)]
+    end
+
+    User((User)) -->|Acccess URL| Edge
+```

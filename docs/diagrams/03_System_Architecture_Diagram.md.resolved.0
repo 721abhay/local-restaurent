@@ -1,0 +1,25 @@
+# System Architecture Diagram
+
+```mermaid
+graph TD
+    Client[Client Browser / Mobile] -->|HTTPS| CDN[CDN (Cloudflare/Vercel)]
+    CDN -->|Request| LB[Load Balancer]
+    
+    subgraph Backend Services
+        LB -->|Route| WebServer[Next.js Web Server]
+        WebServer -->|API Call| APIServer[API Server (Node.js/Express)]
+        APIServer -->|Read/Write| DB[(PostgreSQL Database)]
+        APIServer -->|Cache| Redis[(Redis Cache)]
+    end
+    
+    subgraph External Services
+        APIServer -->|Payment| Stripe[Stripe API]
+        APIServer -->|Email| SendGrid[SendGrid/Resend]
+        APIServer -->|Maps| GoogleMaps[Google Maps API]
+        APIServer -->|Storage| S3[AWS S3 / Cloudinary]
+    end
+
+    style Client fill:#f9f,stroke:#333,stroke-width:2px
+    style DB fill:#ff9,stroke:#333,stroke-width:2px
+    style Redis fill:#ff9,stroke:#333,stroke-width:2px
+```

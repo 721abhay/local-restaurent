@@ -1,0 +1,32 @@
+# Component Structure Diagram
+
+```mermaid
+graph TD
+    App[App / Root Layout] --> Providers[Ctx Providers]
+    Providers --> Header
+    Providers --> Main[Main Content]
+    Providers --> Footer
+
+    Header --> Nav[Navigation]
+    Header --> UserMenu[User Profile Status]
+    Header --> CartIcon[Cart Indicator]
+    
+    Main --> HomePage
+    Main --> MenuPage
+    Main --> ReservePage
+    Main --> ContactPage
+
+    HomePage --> HeroSection
+    HomePage --> FeaturedCarousel
+    HomePage --> Testimonials
+
+    MenuPage --> FilterBar
+    MenuPage --> MenuGrid
+    MenuGrid --> MenuItemCard
+    MenuItemCard --> AddToCartBtn
+
+    ReservePage --> DatePicker
+    ReservePage --> TimeSlots
+    ReservePage --> GuestSelector
+    ReservePage --> ConfirmBtn
+```

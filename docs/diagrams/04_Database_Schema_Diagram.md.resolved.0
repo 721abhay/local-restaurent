@@ -1,0 +1,70 @@
+# Database Schema Diagram
+
+```mermaid
+erDiagram
+    User ||--o{ Reservation : makes
+    User ||--o{ Order : places
+    User ||--o{ Review : writes
+    
+    User {
+        int id PK
+        string email
+        string password_hash
+        string full_name
+        string role "ADMIN | STAFF | USER"
+        datetime created_at
+    }
+
+    Reservation {
+        int id PK
+        int user_id FK
+        int branch_id FK
+        datetime reservation_date
+        int party_size
+        string status "CONFIRMED | PENDING | CANCELLED"
+        string special_requests
+    }
+
+    Branch {
+        int id PK
+        string name
+        string address
+        string phone
+        json opening_hours
+    }
+
+    Branch ||--o{ Reservation : hosts
+    Branch ||--o{ Order : fulfills
+
+    MenuItem {
+        int id PK
+        string name
+        string description
+        float price
+        string category
+        json allergens
+        boolean is_available
+    }
+
+    Order ||--|{ OrderItem : contains
+    MenuItem ||--o{ OrderItem : included_in
+
+    Order {
+        int id PK
+        int user_id FK
+        int branch_id FK
+        float total_amount
+        string status "PREPARING | READY | DELIVERED"
+        string payment_status
+        datetime created_at
+    }
+
+    OrderItem {
+        int id PK
+        int order_id FK
+        int menu_item_id FK
+        int quantity
+        float unit_price
+        string customization
+    }
+```

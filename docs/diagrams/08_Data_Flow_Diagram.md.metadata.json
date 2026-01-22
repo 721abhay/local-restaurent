@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Detailed Data Flow Diagram (DFD) illustrating the sequence of data movement across UI, Redux, API, Services, Database, and External Services.",
+  "updatedAt": "2026-01-22T10:24:42.233576400Z",
+  "version": "1"
+}
